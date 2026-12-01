@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ciao Luca 🐪</title>
+<style>
+:root{--bg:#fff6e5;--card:#ffffff;--ink:#3b2a14;--accent:#e6892c;--accent2:#c9561a;--soft:#f6dfb8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1409;--card:#2a1d0f;--ink:#fbe9cc;--accent:#f0a24d;--accent2:#ff8a4c;--soft:#4a3418;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1d1409;--card:#2a1d0f;--ink:#fbe9cc;--accent:#f0a24d;--accent2:#ff8a4c;--soft:#4a3418;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;justify-content:center;padding:20px 14px 40px;overflow-x:hidden}
+.wrap{width:100%;max-width:520px;text-align:center}
+.sky{font-size:26px;letter-spacing:6px;animation:sway 4s ease-in-out infinite}
+h1{font-size:2.2rem;margin:.3em 0 .1em}
+#typed{min-height:1.6em;font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--accent2);font-size:1.1rem}
+#typed::after{content:"|";animation:blink 1s steps(1) infinite}
+.camel{font-size:92px;display:inline-block;cursor:pointer;user-select:none;animation:bounce 1.6s ease-in-out infinite;margin:8px 0}
+.camel.spin{animation:spin .8s}
+.card{background:var(--card);border-radius:20px;padding:20px 18px;margin:16px 0;box-shadow:0 6px 24px rgba(0,0,0,.12);line-height:1.5}
+.hide{display:none}
+.show{animation:pop .5s both}
+button{font:inherit;font-weight:700;border:0;border-radius:999px;padding:12px 22px;margin:6px;cursor:pointer;background:var(--accent);color:#2a1604;box-shadow:0 4px 0 var(--accent2);transition:transform .1s}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--accent2)}
+button.alt{background:var(--soft);color:var(--ink);box-shadow:0 4px 0 rgba(0,0,0,.2)}
+#prego{font-weight:800;color:var(--accent2);min-height:2.4em;transition:font-size .2s}
+#counter{font-size:.9rem;opacity:.7}
+.shake{animation:shake .4s}
+#no{transition:left .25s,top .25s}
+#final{font-size:1.3rem;font-weight:800}
+.small{font-size:.85rem;opacity:.75;margin-top:18px}
+.conf{position:fixed;top:-40px;font-size:28px;pointer-events:none;z-index:50;animation:fall linear forwards}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+@keyframes sway{0%,100%{transform:translateX(-6px)}50%{transform:translateX(6px)}}
+@keyframes blink{50%{opacity:0}}
+@keyframes spin{to{transform:rotate(360deg) scale(1.2)}}
+@keyframes pop{from{opacity:0;transform:scale(.8) translateY(14px)}to{opacity:1;transform:none}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="sky">🌴 🐪 🏜️ 🐫 🌴</div>
+  <h1>Ciao Luca 👋</h1>
+  <div id="typed"></div>
+  <div class="camel" id="camel" title="Cliccami!">🐪</div>
+  <div class="small" id="hint">Il cammello è curioso: toccalo 👆</div>
+
+  <div class="card">
+    Io sarò a Roma e vorrei salutarti.<br>
+    Non ti obbligherò, ma valeva il tentativo, molto misero, di dirtelo.
+    <div style="margin-top:12px"><button id="go">Vai avanti 👉</button></div>
+  </div>
+
+  <div class="card hide" id="step2">
+    <div id="prego">Ti prego… 🥺</div>
+    <button id="pregoBtn">Ti prego 🥺</button>
+    <div id="counter">Premi il bottone, ho tante preghiere da fare</div>
+  </div>
+
+  <div class="card hide" id="step3">
+    <div id="final">Ci vediamo a Roma? 🏛️</div>
+    <div id="btns" style="position:relative;margin-top:10px">
+      <button id="yes">Sì! 🎉</button>
+      <button class="alt" id="maybe">Forse 🤔</button>
+      <button class="alt" id="no">No 🙈</button>
+    </div>
+    <div class="small" id="note">Nessuna pressione, davvero.</div>
+  </div>
+
+  <div class="card hide" id="done"></div>
+
+  <div class="small">Se non rispondi capirò, e non sei obbligato a farlo. 💌</div>
+  <div class="sky" style="margin-top:14px">🏜️ 🐪 ✨ 🤖 ✨ 🐫 🏜️</div>
+</div>
+
+<script>
+var $=function(id){return document.getElementById(id)};
+
+// scritta che si digita
+var lines=["Ciao Luca! 👋","Io sarò a Roma…","e vorrei salutarti 🫶","Ti prego, vai avanti 👇"];
+var li=0,ci=0,del=false;
+function type(){
+  var t=lines[li];
+  $("typed").textContent=t.slice(0,ci);
+  if(!del&&ci<t.length){ci++;setTimeout(type,80)}
+  else if(!del){del=true;setTimeout(type,1200)}
+  else if(ci>0){ci--;setTimeout(type,35)}
+  else{del=false;li=(li+1)%lines.length;setTimeout(type,300)}
+}
+type();
+
+// cammello cliccabile
+var camelTalk=["🐪 Grunt!","🐫 Due gobbe sono meglio di una","🏜️ Cammello per te: dì di sì","✨ Sono un cammello magico"];
+var cn=0;
+$("camel").onclick=function(){
+  var c=this;c.classList.remove("spin");void c.offsetWidth;c.classList.add("spin");
+  $("hint").textContent=camelTalk[cn++%camelTalk.length];
+};
+
+function reveal(id){var e=$(id);e.classList.remove("hide");e.classList.add("show");e.scrollIntoView({behavior:"smooth",block:"center"})}
+
+$("go").onclick=function(){this.style.display="none";reveal("step2")};
+
+// ti prego
+var prayers=["Ti prego… 🥺","Ti prego, ti prego 🥺🥺","TI PREGO TI PREGO TI PREGO 🥺🥺🥺","Un caffè, due passi, cinque minuti 🙏","Prometto: niente deserto, al massimo il Colosseo 🏛️","OK ultimo: ti prego con la gobba sopra 🐪🙏"];
+var pn=0;
+$("pregoBtn").onclick=function(){
+  pn++;
+  var p=$("prego");
+  p.textContent=prayers[Math.min(pn,prayers.length-1)];
+  p.style.fontSize=(1+Math.min(pn,6)*0.18)+"rem";
+  p.classList.remove("shake");void p.offsetWidth;p.classList.add("shake");
+  $("counter").textContent="Ti prego detti: "+pn;
+  if(pn===5){this.textContent="Ancora uno 🥹"}
+  if(pn===6){this.style.display="none";$("counter").textContent="Ok, ho finito (per ora). 😅";reveal("step3")}
+};
+
+// confetti
+function confetti(){
+  var e=["🎉","✨","🐪","🐫","🌴","💌","🏛️","🍕"];
+  for(var i=0;i<45;i++){
+    var s=document.createElement("span");
+    s.className="conf";
+    s.textContent=e[Math.floor(Math.random()*e.length)];
+    s.style.left=Math.random()*100+"vw";
+    s.style.animationDuration=(2+Math.random()*2.5)+"s";
+    s.style.animationDelay=(Math.random()*0.8)+"s";
+    document.body.appendChild(s);
+    setTimeout(function(x){x.remove()},6000,s);
+  }
+}
+function finish(html){
+  $("step3").classList.add("hide");
+  var d=$("done");d.innerHTML=html;d.classList.remove("hide");d.classList.add("show");
+  d.scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+$("yes").onclick=function(){
+  confetti();
+  finish("<div style=\"font-size:60px\">🥳</div><div id=\"final\">Evviva!</div><p>Scrivimi quando ti va e troviamo un momento. 💌</p>");
+};
+$("maybe").onclick=function(){
+  finish("<div style=\"font-size:56px\">🤗</div><div id=\"final\">Anche un forse va benissimo.</div><p>Fammi sapere quando sai di più. 🐪</p>");
+};
+
+// il "No" scappa
+var tries=0;
+var noMsgs=["Ehi!","Non ci arrivi 😏","Troppo lento 🐇","Quasi…","Il cammello lo protegge 🐪","Ok, ok… sei bravo"];
+function runAway(){
+  var b=$("no");
+  tries++;
+  if(tries>7){b.textContent="Ok, va bene, Sì 🎉";b.style.position="static";b.onclick=$("yes").onclick;b.onmouseenter=null;b.ontouchstart=null;return}
+  b.textContent=noMsgs[Math.min(tries-1,noMsgs.length-1)];
+  b.style.position="fixed";
+  var x=Math.random()*(window.innerWidth-110)+10;
+  var y=Math.random()*(window.innerHeight-70)+10;
+  b.style.left=x+"px";b.style.top=y+"px";
+}
+$("no").onmouseenter=runAway;
+$("no").ontouchstart=function(e){e.preventDefault();runAway()};
+$("no").onclick=function(e){e.preventDefault();runAway()};
+</script>
+</body>
+</html>
